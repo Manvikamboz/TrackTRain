@@ -1,10 +1,10 @@
-# 🚂 TrackTrain: Gamified Habit Tracker
+# TrackTrain: Gamified Habit Tracker
 
 **TrackTrain** is a standalone, backend-free Flutter habit-tracking app that gamifies streak maintenance using custom-animated train visualizations. Every habit represents a "Train Line," and maintaining daily streaks attaches cargo cars and upgrades locomotives in your Depot.
 
 ---
 
-## 🎨 Key Features
+## Key Features
 - **Train Custom Painter**: Custom 2D Canvas API rendering of **Steam**, **Diesel**, **Bullet**, **Maglev**, and **Cyberpunk** engines.
 - **Local Persistence**: Full data persistence (Habits, Streak statistics, EXP, Gold, and unlocked visual Themes) via `shared_preferences`.
 - **Depot Museum & Theme Store**: Earn Gold by completing daily routes to buy stunning backdrops like **Synthwave City**, **Starry Desert**, and **Cosmic Nebula**.
@@ -13,7 +13,7 @@
 
 ---
 
-## 🚀 How to Run the Codebase
+## How to Run the Codebase
 
 Ensure you run these commands from the root directory of the project: `/home/manvi/Desktop/TrackTrain`.
 
@@ -45,7 +45,7 @@ Run the native desktop version of the application:
 
 ---
 
-## 🧪 Testing & Code Quality
+## Testing & Code Quality
 
 ### Run Unit and Widget Tests
 Verify the state transitions, streak calculations, and UI widget loadings:
@@ -61,7 +61,7 @@ Check for styling guidelines, formatting, or compiler warnings:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 ```text
 lib/
 ├── main.dart                  # App bootstrap and ThemeData settings
