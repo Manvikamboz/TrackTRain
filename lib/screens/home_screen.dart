@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/habit.dart';
 import '../services/storage_service.dart';
 import '../widgets/habit_card.dart';
@@ -67,6 +68,47 @@ class _HomeScreenState extends State<HomeScreen> {
     if (level >= 3) return 'Bullet Train Pilot';
     if (level >= 2) return 'Diesel Engineer';
     return 'Steam Conductor';
+  }
+
+  Future<void> _launchGitHub() async {
+    final Uri url = Uri.parse('https://github.com/Manvikamboz');
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      // ignore: avoid_print
+      print('[TrackTrain] Could not launch $url');
+    }
+  }
+
+  Widget _buildFooter() {
+    return Center(
+      child: InkWell(
+        onTap: _launchGitHub,
+        borderRadius: BorderRadius.circular(8.0),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Built by ',
+                style: TextStyle(
+                  color: Colors.grey[600],
+                  fontSize: 12.0,
+                ),
+              ),
+              const Text(
+                'Manvi Kamboz',
+                style: TextStyle(
+                  color: Colors.cyanAccent,
+                  fontSize: 12.0,
+                  fontWeight: FontWeight.bold,
+                  decoration: TextDecoration.underline,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   // Toggle completion of a habit for today
@@ -568,7 +610,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 );
                               },
                             ),
-                            const SizedBox(height: 60.0),
+                            const SizedBox(height: 40.0),
+                            _buildFooter(),
+                            const SizedBox(height: 30.0),
                           ],
                         ),
                       )
@@ -603,6 +647,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       ),
+                  SliverToBoxAdapter(
+                    child: _habits.isEmpty ? const SizedBox.shrink() : Padding(
+                      padding: const EdgeInsets.only(top: 10.0, bottom: 40.0),
+                      child: _buildFooter(),
+                    ),
+                  ),
               ],
             ),
       floatingActionButton: _habits.isEmpty
