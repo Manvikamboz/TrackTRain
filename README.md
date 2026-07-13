@@ -4,6 +4,19 @@
 
 ---
 
+## Downloads
+
+You can download the pre-compiled builds for different platforms directly from the [GitHub Releases](https://github.com/Manvikamboz/TrackTRain/releases) page:
+
+- **Android**: [Download Android APK](https://github.com/Manvikamboz/TrackTRain/releases/latest/download/app-release.apk)
+- **Linux**: [Download Linux Desktop Build](https://github.com/Manvikamboz/TrackTRain/releases/latest/download/tracktrain-linux.tar.gz)
+- **iOS**: Due to Apple's sandboxing rules, direct side-loading requires alt-app stores (like AltStore or Sideloadly) using the developer-signed `.ipa` package, or deploying via TestFlight. Alternatively, you can run the source code on an iOS simulator or provisioned physical device:
+  ```bash
+  /home/manvi/development/flutter/bin/flutter run -d ios
+  ```
+
+---
+
 ## Key Features
 - **Train Custom Painter**: Custom 2D Canvas API rendering of **Steam**, **Diesel**, **Bullet**, **Maglev**, and **Cyberpunk** engines.
 - **Local Persistence**: Full data persistence (Habits, Streak statistics, EXP, Gold, and unlocked visual Themes) via `shared_preferences`.
